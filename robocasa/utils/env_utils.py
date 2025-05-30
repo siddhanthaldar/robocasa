@@ -38,6 +38,8 @@ def create_env(
         controller=None,
         robot=robots if isinstance(robots, str) else robots[0],
     )
+    ######### For absolute control 
+    controller_config['body_parts']['right']["input_type"] = "absolute"
 
     env_kwargs = dict(
         env_name=env_name,
@@ -59,7 +61,7 @@ def create_env(
         layout_and_style_ids=layout_and_style_ids,
         layout_ids=layout_ids,
         style_ids=style_ids,
-        translucent_robot=False,
+        translucent_robot=True, #False,
     )
 
     env = robosuite.make(**env_kwargs)

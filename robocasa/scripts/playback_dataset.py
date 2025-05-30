@@ -381,6 +381,8 @@ def playback_dataset(args):
         initial_state["model"] = f["data/{}".format(ep)].attrs["model_file"]
         initial_state["ep_meta"] = f["data/{}".format(ep)].attrs.get("ep_meta", None)
 
+        print("Task", json.loads(f["data/{}".format(ep)].attrs['ep_meta'])['lang'])
+        
         if args.extend_states:
             states = np.concatenate((states, [states[-1]] * 50))
 
@@ -394,6 +396,7 @@ def playback_dataset(args):
         elif args.use_abs_actions:
             actions = f["data/{}/actions_abs".format(ep)][()]  # absolute actions
 
+        print(f"Actions: {actions}")
         playback_trajectory_with_env(
             env=env,
             initial_state=initial_state,

@@ -73,6 +73,43 @@ CAM_CONFIGS = dict(
             camera_attribs=dict(fovy="60"),
             parent_body="mobilebase0_support",
         ),
+        robot0_agentview_left2=dict(
+            pos=[0.0, 1.1, 1.05],
+            quat=[0.04846818, 0.25739505, -0.43351117, -0.86224515],
+            camera_attribs=dict(fovy="60"),
+            parent_body="mobilebase0_support",
+        ),
+        robot0_agentview_right2=dict(
+            pos=[0.0, -1.1, 1.05],
+            quat=[0.86224515, 0.43351117, -0.25739505, -0.04846818],
+            camera_attribs=dict(fovy="60"),
+            parent_body="mobilebase0_support",
+        ),
+        robot0_agentview_left3=dict(
+            pos=[0.1, 1.0, 0.7],
+            quat=[-0.3051752013372437,0.023901186795745922,0.595597245468704,0.7426713613359681],
+            camera_attribs=dict(fovy="60"),
+            parent_body="mobilebase0_support",
+        ),
+        robot0_agentview_right3=dict(
+            pos=[0.1, 0.97, 0.7],
+            quat=[-0.3051752013372437,0.023901186795745922,0.595597245468704,0.7426713613359681],
+            camera_attribs=dict(fovy="60"),
+            parent_body="mobilebase0_support",
+        ),
+        robot0_agentview_left4=dict(
+            pos=[0.1, -1.0, 0.7],
+            quat=[0.595597245468704,0.7426713613359681,-0.3051752013372437,0.023901186795745922],
+            # quat=[-0.1851752013372437,0.103901186795745922,0.675597245468704,0.8626713613359681],
+            camera_attribs=dict(fovy="60"),
+            parent_body="mobilebase0_support",
+        ),
+        robot0_agentview_right4=dict(
+            pos=[0.1, -0.97, 0.7],
+            quat=[0.595597245468704,0.7426713613359681,-0.3051752013372437,0.023901186795745922],
+            camera_attribs=dict(fovy="60"),
+            parent_body="mobilebase0_support",
+        ),
         robot0_frontview=dict(
             pos=[-0.50, 0, 0.95],
             quat=[
