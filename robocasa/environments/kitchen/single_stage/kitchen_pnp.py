@@ -906,3 +906,46 @@ class PnPStoveToCounter(PnP):
         gripper_obj_far = OU.gripper_obj_far(self)
 
         return obj_in_container and gripper_obj_far
+
+
+#### Modified envs
+
+class PnPCounterToSinkFixed(PnPCounterToSink):
+    """
+    Version of PnPCounterToSink with fixed object instances, fixed layout and style ID too. Helpful for debugging.
+    """
+    def __init__(
+        self, **kwargs,
+    ):
+        """
+        Hardcode some kwargs to fix some settings.
+        """
+        new_kwargs = dict(kwargs)
+        replace_kwargs = dict(
+            layout_ids=0,
+            style_ids=0,
+            obj_instance_split="A",
+        )
+        for arg_name in replace_kwargs:
+            if arg_name in kwargs:
+                print("*" * 50)
+                print("WARNING: ignoring passed {} ({}) and replacing with {}".format(arg_name, kwargs[arg_name], replace_kwargs[arg_name]))
+                print("*" * 50)
+                new_kwargs[arg_name] = replace_kwargs[arg_name]
+        super().__init__(**new_kwargs)
+
+    def _get_obj_cfgs(self):
+        """
+        Use fixed path for all objects.
+        """
+        cfgs = super()._get_obj_cfgs()
+        cfgs[0]["info"] = dict(
+            mjcf_path=os.path.join(robocasa.models.assets_root, "objects/objaverse/banana/banana_7/model.xml"),
+        )
+        cfgs[1]["info"] = dict(
+            mjcf_path=os.path.join(robocasa.models.assets_root, "objects/objaverse/apple/apple_1/model.xml"),
+        )
+        cfgs[2]["info"] = dict(
+            mjcf_path=os.path.join(robocasa.models.assets_root, "objects/objaverse/avocado/avocado_1/model.xml"),
+        )
+        return cfgs
