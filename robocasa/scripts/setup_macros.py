@@ -12,7 +12,8 @@ import shutil
 import robocasa
 
 if __name__ == "__main__":
-    base_path = robocasa.__path__[0]
+    # base_path = robocasa.__path__[0]
+    base_path = "/Users/siddhanth/mimiclabs_data_gen/github/robocasa/robocasa"
     macros_path = os.path.join(base_path, "macros.py")
     macros_private_path = os.path.join(base_path, "macros_private.py")
 
